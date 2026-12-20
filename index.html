@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>Why do websites block your country?</title>
+    <meta
+      name="description"
+      content="A site says it isn't available in your country. Here's how it knows where you are, why rights get sold country by country, which laws make blocking the cheap option, and how VPN detection works."
+    />
+    <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f30d.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+        <h1>Why do websites block your country?</h1>
+      <p class="muted small">by <a href="https://www.vihar.cc">Vihar Modugula</a></p>
+      <p>You click a link someone sent you and get this instead of the video:</p>
+      <div class="hero-box">
+        <div>GET /watch/space-heist</div>
+        <div class="err">This video is not available in your country.</div>
+      </div>
+      <p>
+        Your internet's fine. You didn't get banned, and the site isn't broken either. It
+        looked at where your connection comes from, checked a list, and said no.
+      </p>
+      <p>
+        It's almost never about you. It's about money or risk. Here's the chain. Takes about five minutes.
+      </p>
+    </header>
+
+    <main>
+      <!-- 1 -->
+      <section class="level" id="geoip" aria-labelledby="h-geoip">
+        <h2 id="h-geoip"><span class="num">1.</span> How the site knows where you are</h2>
+        <p>
+          Every time your browser loads a page, the request carries your IP address. The site
+          sees it automatically. There's no popup, no "allow this site to see your location?"
+          prompt. The IP is just how the reply knows where to go.
+        </p>
+        <p>
+          An IP doesn't have a country printed on it, though. Internet registries hand big
+          blocks of addresses to ISPs, and companies like MaxMind combine that with other
+          clues to guess where each block gets used. The database turns a range into "this
+          range is in Germany" or "this range is in Brazil". Then the site checks the
+          country against its own list.
+        </p>
+        <div class="toy toy-wide" id="toy-geoip"></div>
+        <p>
+          The lookup's a guess, not a GPS pin. Country level is usually right, city level is
+          often wrong, and some addresses aren't in the database at all. Mobile networks make
+          it weirder, because your traffic can come out in a different city, or even a
+          different country, from where you're standing. That's how a site can decide you're
+          in the Netherlands while you're on a train in Belgium. (Annoying, but it happens.)
+        </p>
+        <p>
+          Most sites only check the country. It's good enough for "can we show this here?",
+          and it doesn't need a permission prompt.
+        </p>
+      </section>
+
+      <!-- 2 -->
+      <section class="level" id="rights" aria-labelledby="h-rights">
+        <h2 id="h-rights"><span class="num">2.</span> Rights are sold country by country</h2>
+        <p>
+          This is the big one for streaming. A studio owns a show and sells the right to show
+          it in each country, usually to the highest bidder. One company might get the US
+          rights, another gets Germany, a TV channel gets Japan, and nobody buys Portugal.
+        </p>
+        <p>
+          The show's the same file everywhere. The permission is a pile of separate contracts.
+        </p>
+        <p>
+          So when you open Netflix in a country, you see the catalogue for that country.
+          Netflix says this itself: a title can be available in one country and not another
+          because of licensing. Sports work the same way. A league sells its matches country
+          by country, which is why a highlight clip can work for your friend in Canada and
+          show a black screen for you.
+        </p>
+        <div class="toy toy-wide" id="toy-catalogue"></div>
+        <p>
+          It isn't only "does Netflix have it". The same show can be on a completely
+          different app in another country, or on free TV, or nowhere at all. Dubbing and
+          subtitles are separate deals too. Sometimes a show gets held back in one country
+          until the local cinema run or TV deal is over.
+        </p>
+        <p>
+          None of this is personal. The site would happily take your money if the contract
+          let it. The contract's the problem.
+        </p>
+      </section>
+
+      <!-- 3 -->
+      <section class="level" id="laws" aria-labelledby="h-laws">
+        <h2 id="h-laws"><span class="num">3.</span> Sometimes the law makes it easier to block</h2>
+        <p>
+          Some blocks aren't about money. They're about risk. A company can get fined, sued,
+          or banned from operating if it serves the wrong place in the wrong way. When fixing
+          that is expensive, blocking a whole region is the cheap option.
+        </p>
+        <div class="toy toy-wide" id="toy-laws"></div>
+        <p>
+          Sanctions are the bluntest one. US companies generally can't provide services to
+          certain countries and regions, like Iran, North Korea, Syria, Cuba, and Crimea, and
+          payment processors and app stores enforce their own rules on top. A site can't tell
+          whether you're a regular person or someone the rules are aimed at, so it blocks the
+          IP range and moves on.
+        </p>
+        <p>
+          GDPR is the one people get wrong. It doesn't say block Europeans, it says follow
+          these rules or pay big fines. If you handle EU personal data, you've got rules
+          about consent, deletion, and security to follow. Some small US news sites looked at
+          that, looked at their lawyer bill, and blocked EU visitors instead. Losing a few
+          readers was cheaper than the paperwork.
+        </p>
+        <p>
+          Age and content laws work the same way. If a country requires strict age checks, or
+          bans certain kinds of content, a site can either build the checks or stop serving
+          that country. A lot of sites pick the second one, at least at first.
+        </p>
+      </section>
+
+      <!-- 4 -->
+      <section class="level" id="vpn" aria-labelledby="h-vpn">
+        <h2 id="h-vpn"><span class="num">4.</span> VPNs and the cat and mouse game</h2>
+        <p>
+          A VPN sends your traffic through a server somewhere else, so the site sees that
+          server's IP instead of yours. If the block is a simple country check, that's enough
+          to get around it. Which is why sites that care don't stop at the IP.
+        </p>
+        <p>
+          They look for things that don't match. A normal home connection comes from a
+          residential ISP. A VPN comes from a datacenter, and datacenter IP ranges are
+          public. A VPN server also has a lot of people on it, so one address might have
+          hundreds of logins from different accounts.
+        </p>
+        <p>
+          Then there's your browser: the timezone, the language, the GPS permission, and the
+          country on your payment card. All little clues.
+        </p>
+        <div class="toy toy-wide" id="toy-vpn"></div>
+        <p>
+          Sites don't need proof. If two or three signals look weird, they can show a
+          captcha, force a login, or block the session. That's why the same VPN works on one
+          site and fails on another.
+        </p>
+        <p>
+          It's also why normal people get caught in the crossfire. School networks,
+          libraries, and mobile carriers can look like VPNs, because lots of people share one
+          address.
+        </p>
+        <p>
+          The cat and mouse part is that both sides keep updating. VPNs get cleaner IPs,
+          sites get better at spotting patterns, and people find new ways around. VPNs get new IPs, sites learn to spot them, repeat forever.
+        </p>
+      </section>
+
+      <!-- 5 -->
+      <section class="level takeaway" id="closing" aria-labelledby="h-closing">
+        <h2 id="h-closing"><span class="num">5.</span> The short version</h2>
+        <p>
+          Rights, laws, sanctions, or it thinks you're on a VPN. That's basically all of it.
+        </p>
+        <p>Still annoying. At least now you know who to be annoyed at.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Everything on this page is a simulation running in your browser. No real IP gets
+        looked up, no site gets contacted, and no VPN is doing anything. Addresses like
+        203.0.113.7 are reserved for examples, and all the shows and catalogues here are
+        made up.
+      </p>
+      <p>
+        <a href="https://vihar.cc">made by Vihar Modugula</a>. Made for
+        <a href="https://explorables.hackclub.com/">Hack Club Explorables</a>.
+      </p>
+      <h2 class="sources-h">Sources</h2>
+      <ul class="sources">
+        <li>
+          <a href="https://www.maxmind.com/en/geoip/ip-geolocation-fundamentals">MaxMind: IP geolocation fundamentals</a>:
+          how an IP gets matched to an approximate place, and why it isn't a street address.
+        </li>
+        <li>
+          <a href="https://support.maxmind.com/knowledge-base/articles/maxmind-geolocation-accuracy">MaxMind: geolocation accuracy</a>:
+          accuracy radius, missing addresses, and why country level is easier than city
+          level.
+        </li>
+        <li>
+          <a href="https://help.netflix.com/en/node/125345">Netflix help: why a title is not available in your country</a>:
+          licensing, rights holders, and regional availability.
+        </li>
+        <li>
+          <a href="https://help.netflix.com/en/node/24853">Netflix help: using Netflix outside your home</a>:
+          the catalogue changes with the country you're in.
+        </li>
+        <li>
+          <a href="https://commission.europa.eu/law/law-topic/data-protection_en">European Commission: data protection and GDPR</a>:
+          what the rules cover and why companies take them seriously.
+        </li>
+        <li>
+          <a href="https://ofac.treasury.gov/">US Treasury OFAC</a>: sanctions programs and
+          the rules that make some countries off limits for US companies.
+        </li>
+        <li>
+          <a href="https://www.gov.uk/government/collections/online-safety-act">UK Online Safety Act</a>:
+          age checks and content duties that sites can avoid by blocking.
+        </li>
+        <li>
+          <a href="https://www.esafety.gov.au/young-people/social-media-age-restrictions">eSafety Australia: social media age restrictions</a>:
+          the under 16 account rules that started in December 2025.
+        </li>
+        <li>
+          <a href="https://blog.cloudflare.com/residential-proxy-bot-detection-using-machine-learning">Cloudflare: proxy and bot detection</a>:
+          IP reputation, datacenter ranges, and other signals sites use to spot traffic that
+          isn't a normal home connection.
+        </li>
+        <li>
+          <a href="https://www.rfc-editor.org/rfc/rfc5737">RFC 5737</a>: 192.0.2.0/24,
+          198.51.100.0/24, and 203.0.113.0/24 are reserved for examples.
+        </li>
+      </ul>
+    </footer>
+  </body>
+</html>

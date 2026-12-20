@@ -1,0 +1,15 @@
+{
+  "name": "why-do-websites-block-your-country",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An explorable about why websites block whole countries, from geo-IP and licensing to laws and VPN detection.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}
